@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trade Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#eef4ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#14243b;border-bottom:1px solid #293a54}
+h1{margin:0;font-size:25px;color:#39c99b}
+header p{color:#9aabc2;font-size:12px}
+main{max-width:650px;margin:auto;padding:17px}
+.card{background:#142137;border:1px solid #293a54;border-radius:15px;padding:17px;margin:14px 0}
+label{display:block;color:#aab8ce;font-size:13px;margin:12px 0 7px}
+select{width:100%;padding:14px;background:#0e192b;color:white;border:1px solid #354765;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#2378ee;color:white;font-size:16px;font-weight:bold;margin-top:15px}
+.muted{color:#9aabc2;font-size:13px;line-height:1.6}
+.signal{font-size:32px;font-weight:bold;margin:12px 0;color:#f5c451}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #293a54}
+.row:last-child{border:0}
+.status{color:#f5c451;font-weight:bold}
+footer{text-align:center;color:#8495ae;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ AI TRADE PRO</h1>
+<p>Personal AI Trading Assistant · Version 1.0</p>
+</header>
+<main>
+<div class="card">
+<strong>Welcome to your Trading Dashboard</strong>
+<p class="muted">Choose a market and asset to prepare your analysis.</p>
+<label for="market">SELECT MARKET</label>
+<select id="market" onchange="updateAssets()">
+<option value="stocks">Indian Stocks</option>
+<option value="nifty">Indian Indices</option>
+<option value="crypto">Crypto</option>
+<option value="forex">Forex</option>
+</select>
+<label for="asset">SELECT ASSET</label>
+<select id="asset">
+<option>RELIANCE</option>
+<option>TCS</option>
+<option>INFY</option>
+</select>
+<label for="timeframe">TIMEFRAME</label>
+<select id="timeframe">
+<option>5 Minutes</option>
+<option selected>15 Minutes</option>
+<option>1 Hour</option>
+<option>1 Day</option>
+</select>
+<button onclick="analyze()">ANALYZE MARKET</button>
+</div>
+
+<div class="card">
+<div class="muted">AI SIGNAL</div>
+<div class="signal" id="signal">WAIT</div>
+<div class="status" id="status">DEMO MODE</div>
+<p class="muted" id="reason">Live market data is not connected yet. No real trading signal is available.</p>
+</div>
+
+<div class="card">
+<strong>TRADE DETAILS</strong>
+<div class="row"><span>Entry Price</span><b id="entry">—</b></div>
+<div class="row"><span>Stop Loss</span><b id="stop">—</b></div>
+<div class="row"><span>Target</span><b id="target">—</b></div>
+<div class="row"><span>RSI</span><b>Not connected</b></div>
+<div class="row"><span>MACD</span><b>Not connected</b></div>
+<div class="row"><span>EMA</span><b>Not connected</b></div>
+</div>
+
+<div class="card">
+<strong>OUR DEVELOPMENT PLAN</strong>
+<div class="row"><span>Mobile Dashboard</span><b style="color:#39c99b">Ready</b></div>
+<div class="row"><span>Live Market Data</span><b>Pending</b></div>
+<div class="row"><span>AI Analysis Engine</span><b>Pending</b></div>
+<div class="row"><span>Paper Trading</span><b>Pending</b></div>
+</div>
+
+<p class="muted">Safety: This version is only a user-interface prototype. It does not use live data or generate buy/sell advice. Never trade using demo signals.</p>
+</main>
+<footer>AI TRADE PRO · Built for personal use</footer>
+
+<script>
+function updateAssets(){
+ const market=document.getElementById("market").value;
+ const asset=document.getElementById("asset");
+ const lists={
+ stocks:["RELIANCE","TCS","INFY","HDFCBANK"],
+ nifty:["NIFTY 50","BANK NIFTY","SENSEX"],
+ crypto:["BTC/USDT","ETH/USDT"],
+ forex:["EUR/USD","GBP/USD","USD/JPY"]
+ };
+ asset.innerHTML="";
+ lists[market].forEach(name=>{
+  const option=document.createElement("option");
+  option.textContent=name;
+  asset.appendChild(option);
+ });
+}
+function analyze(){
+ document.getElementById("signal").textContent="WAIT";
+ document.getElementById("status").textContent="DEMO MODE";
+ document.getElementById("reason").textContent=
+ "No verified live data is connected. WAIT is the safe result until real market data and tested analysis rules are available.";
+ document.getElementById("entry").textContent="—";
+ document.getElementById("stop").textContent="—";
+ document.getElementById("target").textContent="—";
+}
+</script>
+</body>
+</html>
